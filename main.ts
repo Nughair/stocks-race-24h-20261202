@@ -173,7 +173,7 @@ function capBuyAmount(sym: Sym, state: BarsState): number {
   // (heldValue + X) <= 0.5 * equity; use the EQ_MODEL equity with margin.
   const pos = state.positions.get(sym);
   if (state.close(sym) === null) return 0;
-  const held = pos === undefined ? 0 : Number(state.value(sym, pos.qty));
+  const held = pos === undefined ? 0 : Number(state.value(sym, pos.qty)) / 1e6;
   const amt = Math.floor((0.5 * EQ_MODEL - held) * 100) / 100 - 1;
   return amt > 0 ? amt : 0;
 }
